@@ -1,0 +1,63 @@
+# select_pairs_v2.py (geometry-corrected, view_angle binning)
+# generated: 2026-08-28T12:52:53
+# csv: selected_pairs_0024_p20.csv
+#
+# parameters
+max_covis = None
+max_distance = 150.0
+max_pairs = 95
+max_parallax_pts = 300
+min_covis = 0.1
+min_distance = 10.0
+min_shared_pts = 50
+n_bins = 5
+nadir_thresh = 10.0
+no_bins = False
+oblique_max = None
+oblique_thresh = 12.0
+output_dir = pairs_v2
+per_bin = 20
+scene = 0024
+scene_path = <data_root>/aerialmegadepth/0024/sfm_output_localization/sfm_superpoint+superglue/localized_dense_metric
+seed = 42
+skip_up_looking = True
+tag = p20
+up = [0.003, -0.001, 1.0]
+view_angle_min = 0.0
+up_used = [0.002999985000112499, -0.0009999950000374998, 0.9999950000374997]
+nadir_dir_used = [-0.002999985000112499, 0.0009999950000374998, -0.9999950000374997]
+up_offset_from_Z_deg = 0.1812
+
+# run log
+select_pairs_v2.py (geometry-corrected, view_angle binning)
+Up vector (given): [+0.0030 -0.0010 +1.0000]  0.18 deg from world Z
+Nadir reference direction: [-0.0030 +0.0010 -1.0000]
+
+Loading images.txt ...
+  Loaded 741 images.
+  Images with tilt > 90 deg (looking away from the ground): 194   [should be 0]
+  --skip_up_looking: dropped 194 of them.
+Loading points3D.txt ...
+  Loaded 221343 3D points.
+  Nadir (<= 10.0 deg): 3
+  Oblique (>= 12.0 deg): 543
+  (gap 10.0-12.0 deg excluded from both)
+  Checked 1629 combos, 106 passed all filters.
+
+view_angle bins and how many we will sample (random):
+     7-21   deg :   15 available ->  15 sampled
+    21-35   deg :   37 available ->  20 sampled
+    35-48   deg :   29 available ->  20 sampled
+    48-62   deg :   18 available ->  18 sampled
+    62-76   deg :    7 available ->   7 sampled
+
+Selected 80 pairs total.
+Saved: selected_pairs_0024_p20.csv
+
+Selected-set statistics (deg):
+  view_angle       : min=7.3 median=39.1 max=75.9 mean=38.2
+  relative_angle   : min=7.5 median=66.8 max=161.7 mean=71.0
+  parallax_angle   : min=5.9 median=31.6 max=58.3 mean=33.4
+  legacy_tilt_diff : min=7.1 median=33.5 max=70.1 mean=33.3
+  covis_score      : mean=0.175
+  twist about optical axis (diagnostic only): min=0.0 median=46.4 max=160.4 mean=53.4

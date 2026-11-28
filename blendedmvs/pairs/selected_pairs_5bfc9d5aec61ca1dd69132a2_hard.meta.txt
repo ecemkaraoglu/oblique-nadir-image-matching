@@ -1,0 +1,76 @@
+# select_pairs_bmvs.py (dense-depth covis and parallax)
+# generated: 2026-09-26T14:47:02
+# csv: selected_pairs_5bfc9d5aec61ca1dd69132a2_hard.csv
+#
+# parameters
+allow_unreliable_up = False
+depth_stride = 24
+depth_tol = 0.02
+max_candidates = 200000
+max_covis = 0.1
+max_dist_ratio = 1.5
+max_pairs = 60
+min_covis = 0.0
+min_dist_ratio = 0.05
+min_shared_pts = 15
+n_bins = 5
+nadir_thresh = 10.0
+no_bins = True
+oblique_max = 80.0
+oblique_thresh = 12.0
+occ_scale = 4
+output_dir = pairs
+overwrite = False
+pair_mode = oblique_nadir
+per_bin = 10
+scene_dir = <data_root>/BlendedMVS/5bfc9d5aec61ca1dd69132a2
+seed = 42
+self_test = False
+tag = hard
+up = None
+up_csv = up_bmvs_large.csv
+view_angle_min = 0.0
+up_used = [np.float64(-0.002873), np.float64(-0.015615), np.float64(0.999874)]
+up_source = up_bmvs_large.csv
+up_verdict = TRUSTED
+scene_median_depth = 47.466026306152344
+min_distance_abs = 2.3733013153076175
+max_distance_abs = 71.19903945922852
+
+# run log
+select_pairs_bmvs.py (dense-depth covis and parallax)
+Scene: 5bfc9d5aec61ca1dd69132a2
+Up vector: [-0.0029 -0.0156 +0.9999]  (from up_bmvs_large.csv, verdict TRUSTED)
+
+Loading cameras ...
+  246 views with an image and a cam file.
+  Image size: 768 x 576
+Caching depth maps (read once per view) ...
+  246 views have a usable depth map.
+  Scene median depth: 47.466 (arbitrary units)
+  Distance window: 2.373 - 71.199 (0.05x - 1.5x median depth)
+
+  Views with tilt > 90 deg (looking away from the ground): 0   [should be 0]
+  Nadir (<= 10.0 deg): 44
+  Oblique (>= 12.0 deg, <= 80.0 deg): 202
+  Excluded by oblique_max (> 80.0 deg): 0
+  (gap 10.0-12.0 deg excluded)
+
+Pose pre-filter (no depth reads) ...
+  8888 combinations checked, 5985 passed.
+Dense co-visibility and parallax ...
+    2000/5985
+    4000/5985
+  940 pairs passed all filters.
+
+Flat random sampling (no bins): 60 of 940 valid pairs drawn at random.
+
+Selected 60 pairs total.
+Saved: selected_pairs_5bfc9d5aec61ca1dd69132a2_hard.csv
+
+Selected-set statistics (deg):
+  view_angle     : min=42.6 median=44.8 max=80.0 mean=46.4
+  relative_angle : min=44.5 median=97.9 max=179.7 mean=99.2
+  parallax_angle : min=4.9 median=62.5 max=82.9 mean=56.3
+  covis_score    : mean=0.060
+  twist about optical axis (diagnostic): min=0.0 median=89.5 max=179.7 mean=79.1

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+outputs/
+*.pth
+*.pt
+*.ckpt
+.venv/

@@ -1,0 +1,36 @@
+name: docker-build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force
+          df -h /
+
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t oblique-nadir-image-matching .
+
+      - name: Check Python environment
+        run: |
+          docker run --rm oblique-nadir-image-matching python -c "import torch, vismatch, poselib, cv2, h5py; print('torch', torch.__version__)"
+
+      - name: Check vismatch overlay
+        run: |
+          docker run --rm oblique-nadir-image-matching python -c "from vismatch.im_models import se2loftr, xoftr, loma, rdd_latest, romav2; print('overlay ok')"
+
+      - name: Check command-line interfaces
+        run: |
+          for s in aerialmegadepth/find_true_up.py aerialmegadepth/select_pairs_v2.py aerialmegadepth/select_pairs_hard_v2.py aerialmegadepth/run_matchers_auc.py aerialmegadepth/pnp/check_depth_consistency.py aerialmegadepth/pnp/test_pnp_gt_matches.py aerialmegadepth/pnp/run_matchers_pnp.py aerialmegadepth/pnp/compute_ground_error.py blendedmvs/find_true_up_bmvs.py blendedmvs/select_pairs_bmvs.py blendedmvs/run_matchers_auc_bmvs.py; do
+            docker run --rm oblique-nadir-image-matching python "$s" --help > /dev/null && echo "ok  $s"
+          done

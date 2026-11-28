@@ -1,0 +1,76 @@
+# select_pairs_hard_v2.py (geometry-corrected, view_angle hardness)
+# generated: 2026-08-28T20:22:37
+# csv: selected_pairs_0003_hard.csv
+#
+# parameters
+covis_max = 0.1
+max_distance = 150.0
+max_pairs = 60
+max_parallax_pts = 300
+min_covis = 0.0
+min_distance = 10.0
+min_shared_pts = 15
+nadir_thresh = 10.0
+oblique_max = 80.0
+oblique_thresh = 12.0
+output_dir = pairs_v2
+save = True
+save_temp = False
+scene = 0003
+scene_path = <data_root>/aerialmegadepth/0003/sfm_output_localization/sfm_superpoint+superglue/localized_dense_metric
+seed = 42
+skip_up_looking = True
+tag = hard
+up = [0.013, 0.004, 1.0]
+view_angle_min = 30.0
+scene_id_used = 0003
+up_used = [0.012998797666821155, 0.003999630051329586, 0.9999075128323966]
+nadir_dir_used = [-0.012998797666821155, -0.003999630051329586, -0.9999075128323966]
+up_offset_from_Z_deg = 0.7793
+
+# run log
+select_pairs_hard_v2.py (geometry-corrected, view_angle hardness)
+Scene: 0003
+Up vector (given): [+0.0130 +0.0040 +0.9999]  0.78 deg from world Z
+Nadir reference direction: [-0.0130 -0.0040 -0.9999]
+
+Loading images.txt ...
+  Loaded 1348 images.
+  Images with tilt > 90 deg (looking away from the ground): 896   [should be 0]
+  --skip_up_looking: dropped 896 of them.
+Loading points3D.txt ...
+  Loaded 221379 3D points.
+  points seen per image: min=409  p25=2.73e+03  median=3.22e+03  p75=3.56e+03  max=3.83e+03  mean=3.02e+03
+  Nadir (<= 10.0 deg): 6
+  Oblique (12.0-80.0 deg): 329
+  (gap 10.0-12.0 deg excluded from both)
+
+HARD band: covis <= 0.1, shared_pts >= 15, view_angle >= 30.0 deg
+
+Checked 1974 combos, 112 passed the hard band.
+
+Distribution of the HARD pool (all passing pairs):
+  view_angle       (deg): min=35.2  p25=58  median=65  p75=70.3  max=77.8  mean=63.6
+  relative_angle   (deg): min=49.9  p25=76.8  median=93.5  p75=114  max=171  mean=99.1
+  parallax_angle   (deg): min=16.8  p25=36.2  median=43  p75=50.8  max=70.7  mean=44.2
+  legacy_tilt_diff (deg): min=28.7  p25=53.7  median=60.4  p75=65.4  max=73  mean=59.1
+  covis_score: min=0.0134  p25=0.0471  median=0.0665  p75=0.0846  max=0.0976  mean=0.0645
+  shared_pts: min=22  p25=138  median=192  p75=253  max=329  mean=189
+  distance: min=65.9  p25=111  median=127  p75=138  max=150  mean=124
+
+Would select 60 of 112 hard pairs (random, seed 42).
+  twist about optical axis (deg, diagnostic): min=9.66  p25=44.2  median=69.2  p75=95.1  max=165  mean=73
+
+First pairs (row index -> pair):
+  row  0: 0003_352.jpeg <-> 0003_477.jpeg  view 61.8  rel 67.8  parallax 42.79  covis 0.0944  shared 261
+  row  1: 0003_327.jpeg <-> 0003_477.jpeg  view 53.3  rel 100.0  parallax 39.43  covis 0.0966  shared 267
+  row  2: 0003_275.jpeg <-> 0003_477.jpeg  view 71.3  rel 83.8  parallax 48.78  covis 0.0687  shared 190
+  row  3: 0003_332.jpeg <-> 0003_496.jpeg  view 60.2  rel 92.6  parallax 31.15  covis 0.0945  shared 319
+  row  4: 0003_384.jpeg <-> 0003_477.jpeg  view 64.6  rel 110.4  parallax 60.68  covis 0.0778  shared 215
+  row  5: 0003_251.jpeg <-> 0003_496.jpeg  view 65.8  rel 104.7  parallax 60.92  covis 0.0545  shared 184
+  row  6: 0003_254.jpeg <-> 0003_485.jpeg  view 63.3  rel 65.6  parallax 48.69  covis 0.0297  shared 89
+  row  7: 0003_213.jpeg <-> 0003_485.jpeg  view 70.4  rel 74.6  parallax 43.67  covis 0.0497  shared 150
+  row  8: 0003_356.jpeg <-> 0003_485.jpeg  view 58.6  rel 59.4  parallax 35.02  covis 0.0790  shared 259
+  row  9: 0003_333.jpeg <-> 0003_485.jpeg  view 64.8  rel 86.2  parallax 42.64  covis 0.0900  shared 295
+
+Saved: selected_pairs_0003_hard.csv

@@ -1,0 +1,90 @@
+# select_pairs_bmvs.py (dense-depth covis and parallax)
+# generated: 2026-09-26T14:47:00
+# csv: selected_pairs_5be3ae47f44e235bdbbc9771_hard.csv
+#
+# parameters
+allow_unreliable_up = False
+depth_stride = 24
+depth_tol = 0.02
+max_candidates = 200000
+max_covis = 0.1
+max_dist_ratio = 1.5
+max_pairs = 60
+min_covis = 0.0
+min_dist_ratio = 0.05
+min_shared_pts = 15
+n_bins = 5
+nadir_thresh = 10.0
+no_bins = True
+oblique_max = 80.0
+oblique_thresh = 12.0
+occ_scale = 4
+output_dir = pairs
+overwrite = False
+pair_mode = oblique_nadir
+per_bin = 10
+scene_dir = <data_root>/BlendedMVS/5be3ae47f44e235bdbbc9771
+seed = 42
+self_test = False
+tag = hard
+up = None
+up_csv = up_bmvs_large.csv
+view_angle_min = 0.0
+up_used = [np.float64(-0.012469), np.float64(0.006087), np.float64(0.999904)]
+up_source = up_bmvs_large.csv
+up_verdict = TRUSTED
+scene_median_depth = 109.88731384277344
+min_distance_abs = 5.494365692138672
+max_distance_abs = 164.83097076416016
+
+# run log
+select_pairs_bmvs.py (dense-depth covis and parallax)
+Scene: 5be3ae47f44e235bdbbc9771
+Up vector: [-0.0125 +0.0061 +0.9999]  (from up_bmvs_large.csv, verdict TRUSTED)
+
+Loading cameras ...
+  668 views with an image and a cam file.
+  Image size: 768 x 576
+Caching depth maps (read once per view) ...
+  668 views have a usable depth map.
+  Scene median depth: 109.887 (arbitrary units)
+  Distance window: 5.494 - 164.831 (0.05x - 1.5x median depth)
+
+  Views with tilt > 90 deg (looking away from the ground): 0   [should be 0]
+  Nadir (<= 10.0 deg): 119
+  Oblique (>= 12.0 deg, <= 80.0 deg): 549
+  Excluded by oblique_max (> 80.0 deg): 0
+  (gap 10.0-12.0 deg excluded)
+
+Pose pre-filter (no depth reads) ...
+  65331 combinations checked, 32319 passed.
+Dense co-visibility and parallax ...
+    2000/32319
+    4000/32319
+    6000/32319
+    8000/32319
+    10000/32319
+    12000/32319
+    14000/32319
+    16000/32319
+    18000/32319
+    20000/32319
+    22000/32319
+    24000/32319
+    26000/32319
+    28000/32319
+    30000/32319
+    32000/32319
+  5436 pairs passed all filters.
+
+Flat random sampling (no bins): 60 of 5436 valid pairs drawn at random.
+
+Selected 60 pairs total.
+Saved: selected_pairs_5be3ae47f44e235bdbbc9771_hard.csv
+
+Selected-set statistics (deg):
+  view_angle     : min=34.5 median=35.8 max=65.4 mean=48.0
+  relative_angle : min=35.5 median=96.1 max=179.2 mean=104.2
+  parallax_angle : min=13.5 median=65.9 max=88.6 mean=62.6
+  covis_score    : mean=0.062
+  twist about optical axis (diagnostic): min=0.0 median=90.9 max=179.2 mean=86.4

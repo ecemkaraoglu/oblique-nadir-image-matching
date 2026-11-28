@@ -621,31 +621,9 @@ The Dockerfile applies these changes on top of vismatch commit `18fc570`:
 
 ## References
 
-If you use the datasets, please cite the original papers:
-
-- K. Vuong, A. Ghosh, D. Ramanan, S. Narasimhan, S. Tulsiani. *AerialMegaDepth: Learning Aerial-Ground
-  Reconstruction and View Synthesis.* CVPR 2025. [Project](https://aerial-megadepth.github.io) ·
-  [Code and data](https://github.com/kvuong2711/aerial-megadepth)
-- Y. Yao, Z. Luo, S. Li, J. Zhang, Y. Ren, L. Zhou, T. Fang, L. Quan. *BlendedMVS: A Large-scale Dataset
-  for Generalized Multi-view Stereo Networks.* CVPR 2020. [Code and data](https://github.com/YoYo000/BlendedMVS)
-  (licensed under CC BY 4.0)
-
-```bibtex
-@InProceedings{Vuong_2025_CVPR,
-  author    = {Vuong, Khiem and Ghosh, Anurag and Ramanan, Deva and Narasimhan, Srinivasa and Tulsiani, Shubham},
-  title     = {AerialMegaDepth: Learning Aerial-Ground Reconstruction and View Synthesis},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2025},
-  pages     = {21674-21684}
-}
-
-@InProceedings{Yao_2020_CVPR,
-  author    = {Yao, Yao and Luo, Zixin and Li, Shiwei and Zhang, Jingyang and Ren, Yufan and Zhou, Lei and Fang, Tian and Quan, Long},
-  title     = {BlendedMVS: A Large-Scale Dataset for Generalized Multi-View Stereo Networks},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2020}
-}
-```
+**Datasets.** [AerialMegaDepth](https://github.com/kvuong2711/aerial-megadepth) (Vuong et al., CVPR 2025) ·
+[BlendedMVS](https://github.com/YoYo000/BlendedMVS) (Yao et al., CVPR 2020; CC BY 4.0). Download instructions
+are on the linked pages.
 
 ## Acknowledgements
 
